@@ -1,5 +1,5 @@
 [project]
-name = "reading-with-filters"
+name = "text-classification-using-cnn"
 version = "0.1.0"
 description = "A convolutional network for text, from scratch: sliding filters that learn useful phrases"
 requires-python = ">=3.10"

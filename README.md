@@ -1,4 +1,4 @@
-# Reading With Filters
+# Text Classification Using a CNN
 
 A convolutional neural network (CNN) is best known for looking at pictures. It can also read. It slides small windows over a sentence, and each **filter** looks for one kind of phrase: *not … good*, or *hostages kidnapped in Iraq*.
 
@@ -172,4 +172,4 @@ python -m textfilters.plots
 
 - Kim, *Convolutional Neural Networks for Sentence Classification* (2014), for this design
 - [AG News](https://huggingface.co/datasets/fancyzhx/ag_news), Zhang, Zhao and LeCun (2015)
-- SST-2, Socher et al. (2013). Its snippets overlap, so I hold back whole sentences for checking. I explain why in [good-review-bad-review](https://github.com/bhargav0823aus-rgb/good-review-bad-review)
+- SST-2, Socher et al. (2013). Its snippets overlap, so I hold back whole sentences for checking. I explain why in [sentiment-analysis-using-logistic-regression](https://github.com/bhargav0823aus-rgb/sentiment-analysis-using-logistic-regression)

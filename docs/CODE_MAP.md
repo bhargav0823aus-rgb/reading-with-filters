@@ -1,4 +1,4 @@
-# Code map: Reading With Filters
+# Code map: Text Classification Using a CNN
 
 Every file, class, method and function in this project: what it does, and why it is there.
 
