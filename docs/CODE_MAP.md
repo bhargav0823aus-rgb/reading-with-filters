@@ -25,16 +25,16 @@ The CNN, and logistic regression to compare with.
 |---|---|---|---|
 | [`windows()`](../src/textfilters/model.py#L9) | Cuts out every group of neighbouring words | A filter looks at one such group at a time | `Filters.forward` |
 | [`class Filters`](../src/textfilters/model.py#L14) | A set of filters that all cover the same number of words | The main building block of a CNN | `TextCNN.__init__` |
-| [`.__init__()`](../src/textfilters/model.py#L17) | Starts every filter with small random numbers | They become useful through training |  |
-| [`.forward()`](../src/textfilters/model.py#L23) | Slides every filter over the text and reports the matches | This is the convolution |  |
+| [`.__init__()`](../src/textfilters/model.py#L17) | Starts every filter with small random numbers | They become useful through training | runs when you create one |
+| [`.forward()`](../src/textfilters/model.py#L23) | Slides every filter over the text and reports the matches | This is the convolution | runs when you call the object, as in `x(...)` |
 | [`class TextCNN`](../src/textfilters/model.py#L27) | Looks up words, runs the filters, keeps the best matches and decides | The whole model | `compare` in evaluate.py, `one_filter` in plots.py |
-| [`.__init__()`](../src/textfilters/model.py#L28) | Creates the word vectors and filters of three widths | Two, three and four words |  |
-| [`.look_up()`](../src/textfilters/model.py#L35) | Turns word numbers into word vectors | Filler must stay silent, so it becomes zeros |  |
-| [`.matches()`](../src/textfilters/model.py#L38) | Gives the best match of each filter | Where it was found does not matter |  |
-| [`.forward()`](../src/textfilters/model.py#L43) | Turns the best matches into class scores | Hides half of the filters while learning |  |
+| [`.__init__()`](../src/textfilters/model.py#L28) | Creates the word vectors and filters of three widths | Two, three and four words | runs when you create one |
+| [`.look_up()`](../src/textfilters/model.py#L35) | Turns word numbers into word vectors | Filler must stay silent, so it becomes zeros | `.matches()` |
+| [`.matches()`](../src/textfilters/model.py#L38) | Gives the best match of each filter | Where it was found does not matter | `.forward()` |
+| [`.forward()`](../src/textfilters/model.py#L43) | Turns the best matches into class scores | Hides half of the filters while learning | runs when you call the object, as in `x(...)` |
 | [`class WordSum`](../src/textfilters/model.py#L50) | Adds up one number per word and word pair | Logistic regression: the baseline | `compare` in evaluate.py |
-| [`.__init__()`](../src/textfilters/model.py#L53) | Starts every number at zero | It has no opinion before it has seen data |  |
-| [`.forward()`](../src/textfilters/model.py#L57) | Adds up the numbers for a text | Knows nothing about where the words were |  |
+| [`.__init__()`](../src/textfilters/model.py#L53) | Starts every number at zero | It has no opinion before it has seen data | runs when you create one |
+| [`.forward()`](../src/textfilters/model.py#L57) | Adds up the numbers for a text | Knows nothing about where the words were | runs when you call the object, as in `x(...)` |
 
 ## data.py
 
@@ -48,9 +48,9 @@ Prepares the three tasks.
 | [`load()`](../src/textfilters/data.py#L42) | Reads one of the three tasks | News, reviews or the puzzle | `compare` in evaluate.py |
 | [`hold_back()`](../src/textfilters/data.py#L53) | Sets texts aside for checking during training | Keeps snippets of one review together | `compare` in evaluate.py |
 | [`class Vocab`](../src/textfilters/data.py#L63) | Gives every common word a number | The models work with numbers | `compare` in evaluate.py |
-| [`.__init__()`](../src/textfilters/data.py#L66) | Counts the words and keeps the common ones | Rare words share one number |  |
-| [`.__len__()`](../src/textfilters/data.py#L71) | Says how many words there are | The model needs to know this |  |
-| [`.number()`](../src/textfilters/data.py#L74) | Turns texts into a table of numbers | Short texts are filled up with zeros |  |
+| [`.__init__()`](../src/textfilters/data.py#L66) | Counts the words and keeps the common ones | Rare words share one number | runs when you create one |
+| [`.__len__()`](../src/textfilters/data.py#L71) | Says how many words there are | The model needs to know this | runs for `len(x)` |
+| [`.number()`](../src/textfilters/data.py#L74) | Turns texts into a table of numbers | Short texts are filled up with zeros | any code that has one |
 
 ## groups.py
 
