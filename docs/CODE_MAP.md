@@ -27,7 +27,7 @@ The CNN, and logistic regression to compare with.
 | [`class Filters`](../src/textfilters/model.py#L14) | A set of filters that all cover the same number of words | The main building block of a CNN | `TextCNN.__init__` |
 | [`.__init__()`](../src/textfilters/model.py#L17) | Starts every filter with small random numbers | They become useful through training | runs when you create one |
 | [`.forward()`](../src/textfilters/model.py#L23) | Slides every filter over the text and reports the matches | This is the convolution | runs when you call the object, as in `x(...)` |
-| [`class TextCNN`](../src/textfilters/model.py#L27) | Looks up words, runs the filters, keeps the best matches and decides | The whole model | `compare` in evaluate.py, `one_filter` in plots.py |
+| [`class TextCNN`](../src/textfilters/model.py#L27) | Looks up words, runs the filters, keeps the best matches and decides | This is the whole model, from words to an answer | `compare` in evaluate.py, `one_filter` in plots.py |
 | [`.__init__()`](../src/textfilters/model.py#L28) | Creates the word vectors and filters of three widths | Two, three and four words | runs when you create one |
 | [`.look_up()`](../src/textfilters/model.py#L35) | Turns word numbers into word vectors | Filler must stay silent, so it becomes zeros | `.matches()` |
 | [`.matches()`](../src/textfilters/model.py#L38) | Gives the best match of each filter | Where it was found does not matter | `.forward()` |
