@@ -1,0 +1,101 @@
+# Reading With Filters
+
+A convolutional neural network (CNN) is best known for looking at pictures. It can also read. It slides small windows over a sentence, and each **filter** looks for one kind of phrase: *not … good*, or *hostages kidnapped in Iraq*.
+
+This project builds one from scratch. Then it asks a fair question: does it beat simply counting words?
+
+## One filter at work
+
+This is a real filter from a trained model. It covers three words at a time, and reports how well they match what it is looking for.
+
+![One filter sliding over three sentences](images/one-filter.png)
+
+It has learned the pattern *not*, any word, *good*. It finds it in the first sentence, and stays quiet for the other two, even though they contain *not* and *good* as well.
+
+The model then keeps only the **best match** from each filter and forgets where it was. So a phrase counts the same at the start or the end of a text.
+
+## How the code works
+
+The whole model is in [model.py](src/textfilters/model.py). Each word is a list of 128 numbers.
+
+### 1. Cut out every window
+
+```python
+def windows(x, width):
+    return x.unfold(1, width, 1).transpose(2, 3).flatten(2)
+```
+
+A text of 10 words has 8 windows that are three words wide.
+
+### 2. Compare each window with every filter
+
+```python
+return torch.relu(windows(x, self.width) @ self.weight + self.bias)
+```
+
+A filter is just a list of numbers, as long as one window. Multiply and add up: a large result means a good match. `relu` turns everything below zero into "no match". A test checks that this gives the same answer as PyTorch's own convolution.
+
+### 3. Keep the best match, then decide
+
+```python
+best = torch.cat([f(x).amax(1) for f in self.filters], 1)
+return best @ self.out + self.bias
+```
+
+There are 128 filters for each of three widths (two, three and four words), so every text becomes 384 numbers: "how strongly did I find this phrase?". The last step adds them up for each class.
+
+## Does it beat counting words?
+
+I compared it with logistic regression, which gives a number to every word and every pair of neighbours and adds them up. It has no idea where in the text they were.
+
+![Results](results/scores.png)
+
+| Task | Logistic regression | CNN |
+|---|---|---|
+| **Made-up puzzle.** Is it *not (any word) good*, or *good (any word) not*? | 50.0% | **100%** |
+| **News.** World, sports, business or technology? | **92.2%** | 91.6% |
+| **Film reviews.** Positive or negative? | **81.3%** | 80.5% |
+
+- **When order is everything, the CNN wins completely.** In the puzzle, both classes contain the same words, and the one in the middle is almost never the same twice. Counting words can only guess.
+- **On real tasks, counting words is just as good, or slightly better.** On the reviews the gap is too small to be sure of. On the news, logistic regression is right on 193 articles where the CNN is wrong, against 150 the other way round.
+
+**Why?** The striped bars show the same texts with their words shuffled. On the news, both models lose only about one point. *Iraq*, *minister* and *hostage* point to world news in any order. **You cannot win by understanding order on a task that does not need it.** The CNN also has more numbers to learn, and starts to overfit after two or three rounds.
+
+On the reviews, shuffling costs the CNN 2 points and logistic regression almost nothing. So the CNN does use order there. It just does not gain enough from it.
+
+## What the filters learned
+
+For each news section, some phrases that excite one of its strongest filters:
+
+| Section | Phrases |
+|---|---|
+| World | *hostages kidnapped in iraq*, *iraqis kidnapped in iraq*, *hostages freed in iraq* |
+| Sports | *pakistan cricket captain*, *nba preseason opener*, *national cricket team* |
+| Business | *treasuries new york reuters*, *retailers new york reuters* |
+| Technology | *nasa astronaut*, *borland software*, *browser software* |
+
+The first row shows a filter grouping similar words by itself: *kidnapped*, *freed*, *hostages*, *iraqis*.
+
+It also shows a **shortcut**. Several of the strongest "World" filters respond to *afp*, the name of a news agency. That works on this data, but it says who wrote the story, not what it is about. On news from another source, it would not help.
+
+## Run it
+
+```bash
+pip install -e .[dev]
+python -m pytest                  # needs no data
+python download.py                # 23 MB
+python -m textfilters.evaluate    # about 2 minutes on a laptop GPU
+python -m textfilters.plots
+```
+
+## Limits
+
+- The word vectors start from random numbers. Published results show that starting from vectors trained on far more text helps CNNs a lot. I did not test that here.
+- The widest filter sees four words. It cannot connect words that are further apart.
+- One random seed for each task. 21 of the 7,600 news test articles also appear in the training data. I left them in, because everyone uses the same test set.
+
+## Credits
+
+- Kim, *Convolutional Neural Networks for Sentence Classification* (2014), for this design
+- [AG News](https://huggingface.co/datasets/fancyzhx/ag_news), Zhang, Zhao and LeCun (2015)
+- SST-2, Socher et al. (2013). Its snippets overlap, so I hold back whole sentences for checking. I explain why in [good-review-bad-review](https://github.com/bhargav0823aus-rgb/good-review-bad-review)

@@ -1,0 +1,346 @@
+{
+  "puzzle": {
+    "train": 15000,
+    "validation": 5000,
+    "test": 2000,
+    "words": 39917,
+    "words_and_pairs": 46650,
+    "test_texts_also_in_training": 0,
+    "test_results": {
+      "logistic regression, words and pairs": {
+        "accuracy": 0.5,
+        "interval": [
+          0.4785,
+          0.5215
+        ],
+        "validation": 0.4964,
+        "best_round": 1,
+        "seconds": 1,
+        "numbers_learned": 93302,
+        "accuracy_when_words_are_shuffled": 0.5053
+      },
+      "CNN": {
+        "accuracy": 1.0,
+        "interval": [
+          1.0,
+          1.0
+        ],
+        "validation": 1.0,
+        "best_round": 1,
+        "seconds": 4,
+        "numbers_learned": 5257986,
+        "accuracy_when_words_are_shuffled": 0.507
+      }
+    },
+    "only_one_is_right": {
+      "logistic regression": 0,
+      "CNN": 1000
+    }
+  },
+  "news": {
+    "train": 115000,
+    "validation": 5000,
+    "test": 7600,
+    "words": 35398,
+    "words_and_pairs": 452790,
+    "test_texts_also_in_training": 21,
+    "test_results": {
+      "logistic regression, words and pairs": {
+        "accuracy": 0.9217,
+        "interval": [
+          0.9154,
+          0.9279
+        ],
+        "validation": 0.9274,
+        "best_round": 1,
+        "seconds": 25,
+        "numbers_learned": 1811164,
+        "accuracy_when_words_are_shuffled": 0.9126
+      },
+      "CNN": {
+        "accuracy": 0.9161,
+        "interval": [
+          0.9099,
+          0.9224
+        ],
+        "validation": 0.9208,
+        "best_round": 3,
+        "seconds": 55,
+        "numbers_learned": 4680324,
+        "accuracy_when_words_are_shuffled": 0.9062
+      }
+    },
+    "only_one_is_right": {
+      "logistic regression": 193,
+      "CNN": 150
+    },
+    "favourite_phrases": {
+      "World": [
+        {
+          "width": 4,
+          "phrases": [
+            "iraqi hostage margaret hassan",
+            "iraq militants in iraq",
+            "iraqi militants release sudanese",
+            "iraq darfur afp afp",
+            "comatose arafat yasser arafat",
+            "hostage militants in iraq"
+          ]
+        },
+        {
+          "width": 4,
+          "phrases": [
+            "hostages kidnapped in iraq",
+            "iraqis kidnapped in iraq",
+            "iraqis die in falluja",
+            "hostages freed in iraq",
+            "nepal hostages in iraq",
+            "hostages killed in iraq"
+          ]
+        },
+        {
+          "width": 4,
+          "phrases": [
+            "darfur region afp afp",
+            "iraq darfur afp afp",
+            "hostage in iraq afp",
+            "hostage crisis afp afp",
+            "un hostages afp afp",
+            "karzai inauguration kabul afp"
+          ]
+        },
+        {
+          "width": 4,
+          "phrases": [
+            "arafat yasser arafat spent",
+            "sudan says darfur rebels",
+            "arafat yasser arafat died",
+            "syrian troops from lebanon",
+            "iraqi troops beheaded baghdad",
+            "sudan rejects darfur genocide"
+          ]
+        },
+        {
+          "width": 4,
+          "phrases": [
+            "afp afp president pervez",
+            "afp afp eu leaders",
+            "palestinian authority yasser arafat",
+            "afp afp nuclear terrorism",
+            "afp afp john kerry",
+            "afp afp john danforth"
+          ]
+        }
+      ],
+      "Sports": [
+        {
+          "width": 4,
+          "phrases": [
+            "york sports network nba",
+            "c sports network nba",
+            "nl notables dodgers outfielder",
+            "world cup soccer qualifying",
+            "bench artest pacers coach",
+            "mvp caminiti dies caminiti"
+          ]
+        },
+        {
+          "width": 3,
+          "phrases": [
+            "ap steelers linebacker",
+            "pakistan cricket captain",
+            "nba preseason opener",
+            "national cricket team",
+            "indies cricket team",
+            "pakistan cricket team"
+          ]
+        },
+        {
+          "width": 4,
+          "phrases": [
+            "the wta tour championships",
+            "hendrick motorsports nascar victory",
+            "the nfl players association",
+            "ending wta tour championships",
+            "the primera liga barcelona",
+            "the cleveland cavaliers 99"
+          ]
+        },
+        {
+          "width": 4,
+          "phrases": [
+            "bench artest pacers coach",
+            "souness graeme souness was",
+            "york yankees bench coach",
+            "carey capsules braintree coach",
+            "knee injury knicks coach",
+            "stadium shortstop nomar garciaparra"
+          ]
+        },
+        {
+          "width": 4,
+          "phrases": [
+            "pacers bench artest pacers",
+            "has nba coaching aspirations",
+            "2 sw bayern munich",
+            "coaching college football teams",
+            "saturday night's preseason game",
+            "world cup qualifying match"
+          ]
+        }
+      ],
+      "Business": [
+        {
+          "width": 4,
+          "phrases": [
+            "microsoft launch wireless data",
+            "cable amp wireless nyse",
+            "newsfactor ibm nyse ibm",
+            "executive says wireless carriers",
+            "merge two wireless technologies",
+            "research the wireless company"
+          ]
+        },
+        {
+          "width": 4,
+          "phrases": [
+            "treasuries new york reuters",
+            "retailers new york reuters",
+            "crimp new york reuters",
+            "imf new york reuters",
+            "lender or mortgage market",
+            "fannie freddie fannie mae"
+          ]
+        },
+        {
+          "width": 3,
+          "phrases": [
+            "ebay inc ebay",
+            "linux microsoft ceo",
+            "science nasa reuters",
+            "science microsoft founder",
+            "wireless networking technology",
+            "new nintendo ds"
+          ]
+        },
+        {
+          "width": 3,
+          "phrases": [
+            "syracuse ny sports",
+            "longtime philadelphia sports",
+            "buffalo ny sports",
+            "park ny sports",
+            "new york sports",
+            "new york nba"
+          ]
+        },
+        {
+          "width": 4,
+          "phrases": [
+            "internet major yahoo inc",
+            "internet giant yahoo inc",
+            "reuters reuters ebay inc",
+            "reuters reuters peoplesoft inc",
+            "reuters reuters yahoo inc",
+            "internet powerhouse yahoo inc"
+          ]
+        }
+      ],
+      "Sci/Tech": [
+        {
+          "width": 3,
+          "phrases": [
+            "microsoft microsoft msft",
+            "microsoft browser web",
+            "microsoft corp linux",
+            "microsoft microsoft is",
+            "wimax wireless broadband",
+            "microsoft launch wireless"
+          ]
+        },
+        {
+          "width": 4,
+          "phrases": [
+            "hacker unix vendor sco",
+            "mars space com space",
+            "reuters reuters shuttle astronauts",
+            "moon space com space",
+            "reuters reuters pirated versions",
+            "reuters reuters british scientists"
+          ]
+        },
+        {
+          "width": 4,
+          "phrases": [
+            "profits jump ebay ebay",
+            "microsoft solicits peoplesoft customers",
+            "microsoft launch wireless data",
+            "microsoft ceo tells customers",
+            "microsoft ceo merger strategy",
+            "ibm tools linux clusters"
+          ]
+        },
+        {
+          "width": 2,
+          "phrases": [
+            "nasa astronaut",
+            "xbox halo",
+            "borland software",
+            "nasa saturn",
+            "video software",
+            "browser software"
+          ]
+        },
+        {
+          "width": 4,
+          "phrases": [
+            "netsky worm netsky p",
+            "web browser mozilla firefox",
+            "spyware technology computer associates",
+            "hacker unix vendor sco",
+            "mozilla users firefox toolbar",
+            "buy voip software vendor"
+          ]
+        }
+      ]
+    }
+  },
+  "reviews": {
+    "train": 62606,
+    "validation": 4743,
+    "test": 872,
+    "words": 13747,
+    "words_and_pairs": 74850,
+    "test_texts_also_in_training": 0,
+    "test_results": {
+      "logistic regression, words and pairs": {
+        "accuracy": 0.8131,
+        "interval": [
+          0.789,
+          0.8394
+        ],
+        "validation": 0.8164,
+        "best_round": 5,
+        "seconds": 11,
+        "numbers_learned": 149702,
+        "accuracy_when_words_are_shuffled": 0.8106
+      },
+      "CNN": {
+        "accuracy": 0.805,
+        "interval": [
+          0.7787,
+          0.8314
+        ],
+        "validation": 0.8003,
+        "best_round": 4,
+        "seconds": 25,
+        "numbers_learned": 1908226,
+        "accuracy_when_words_are_shuffled": 0.7846
+      }
+    },
+    "only_one_is_right": {
+      "logistic regression": 72,
+      "CNN": 65
+    }
+  }
+}
