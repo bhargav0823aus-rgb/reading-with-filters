@@ -78,6 +78,12 @@ The first row shows a filter grouping similar words by itself: *kidnapped*, *fre
 
 It also shows a **shortcut**. Several of the strongest "World" filters respond to *afp*, the name of a news agency. That works on this data, but it says who wrote the story, not what it is about. On news from another source, it would not help.
 
+## Code map
+
+![Every file and function](docs/code-map.png)
+
+Each box is a file. Orange boxes are the ones you run, and arrows show which file uses which. **[Read the full guide](docs/CODE_MAP.md)** for what each of the 32 functions, classes and methods does, why it is there, and what uses it.
+
 ## Run it
 
 ```bash
